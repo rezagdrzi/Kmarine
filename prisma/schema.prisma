@@ -1,0 +1,151 @@
+// Prisma schema for ABC Marine Spare Part
+// SQLite provider (lists not supported -> store arrays as JSON String)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  icon        String?   // lucide icon name
+  order       Int       @default(0)
+  featured    Boolean   @default(false)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  country   String?
+  logo      String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id              String    @id @default(cuid())
+  name            String
+  slug            String    @unique
+  sku             String    @unique
+  shortDescription String?
+  description     String
+  categoryId      String
+  category        Category  @relation(fields: [categoryId], references: [id])
+  brandId         String?
+  brand           Brand?    @relation(fields: [brandId], references: [id])
+  image           String?
+  gallery         String?   // JSON string array of image urls
+  specs           String?   // JSON string: [{ key, value }]
+  applications    String?   // JSON string array
+  certifications  String?   // JSON string array
+  partNumber      String?
+  origin          String?
+  weight          String?
+  dimensions      String?
+  leadTime        String?
+  inStock         Boolean   @default(true)
+  stockQty        Int       @default(0)
+  featured        Boolean   @default(false)
+  tags            String?   // JSON string array
+  price           String?   // "On Request" or numeric string
+  rating          Float     @default(4.5)
+  reviewCount     Int       @default(0)
+  order           Int       @default(0)
+  inquiries       Inquiry[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  vessel      String?
+  port        String?
+  message     String
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id])
+  partNumber  String?
+  quantity    Int?
+  status      String   @default("new") // new | contacted | quoted | closed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  icon        String?
+  features    String?  // JSON string array
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String?
+  company   String?
+  content   String
+  rating    Int      @default(5)
+  avatar    String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Article {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  excerpt      String
+  content      String
+  category     String   @default("Industry")
+  image        String?
+  author       String?
+  published    Boolean  @default(true)
+  publishedAt  DateTime @default(now())
+  readMinutes  Int      @default(5)
+  tags         String?  // JSON string array
+  featured     Boolean  @default(false)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Settings {
+  id        String   @id @default("singleton")
+  siteName  String   @default("ABC Marine Spare Part")
+  tagline   String?
+  email     String?
+  phone     String?
+  phone2    String?
+  address   String?
+  city      String?
+  country   String?
+  hours     String?
+  whatsapp  String?
+  linkedin  String?
+  facebook  String?
+  instagram String?
+  youtube   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
