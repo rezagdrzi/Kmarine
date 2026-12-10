@@ -1,0 +1,284 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* ABC Marine brand palette */
+  --color-navy-deep: var(--navy-deep);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-navy-lighter: var(--navy-lighter);
+  --color-amber-brand: var(--amber-brand);
+  --color-ink: var(--ink);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* ABC Marine brand: deep navy primary + amber accent */
+  --navy-deep: oklch(0.21 0.045 255);
+  --navy: oklch(0.27 0.055 255);
+  --navy-light: oklch(0.32 0.055 255);
+  --navy-lighter: oklch(0.40 0.055 255);
+  --amber-brand: oklch(0.769 0.188 70.08);
+  --ink: oklch(0.26 0.02 255);
+
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0.012 255);
+  --secondary-foreground: var(--navy);
+  --muted: oklch(0.97 0.012 255);
+  --muted-foreground: oklch(0.50 0.018 255);
+  --accent: oklch(0.96 0.02 70);
+  --accent-foreground: var(--navy);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.008 255);
+  --input: oklch(0.92 0.008 255);
+  --ring: var(--amber-brand);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: var(--navy);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: var(--amber-brand);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--navy);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0.012 255);
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: oklch(0.92 0.008 255);
+  --sidebar-ring: var(--amber-brand);
+}
+
+.dark {
+  --background: var(--navy-deep);
+  --foreground: oklch(0.97 0 0);
+  --card: var(--navy);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: var(--navy);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: var(--navy);
+  --secondary: var(--navy-light);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: var(--navy-light);
+  --muted-foreground: oklch(0.72 0.015 255);
+  --accent: var(--navy-light);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--amber-brand);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: var(--navy);
+  --sidebar-foreground: oklch(0.97 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: var(--navy-light);
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: var(--amber-brand);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Article reader typography */
+.article-body {
+  font-size: 0.975rem;
+  line-height: 1.75;
+  color: oklch(0.3 0 0);
+}
+.article-body h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: oklch(0.18 0 0);
+}
+.article-body p {
+  margin-bottom: 1rem;
+}
+.article-body strong {
+  font-weight: 700;
+  color: oklch(0.18 0 0);
+}
+.article-body a {
+  color: oklch(0.45 0.13 250);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.article-body a:hover {
+  color: oklch(0.4 0.13 250);
+}
+.article-body ul,
+.article-body ol {
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+.article-body li {
+  margin-bottom: 0.4rem;
+}
+.article-body blockquote {
+  border-left: 3px solid oklch(0.85 0.12 80);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: oklch(0.45 0 0);
+  font-style: italic;
+}
+
+/* Custom scrollbar for scroll areas */
+[data-radix-scroll-area-viewport]::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb {
+  background: oklch(0.85 0 0);
+  border-radius: 4px;
+}
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Sidebar filter card scroll container (native CSS scrolling — never overflows its box) */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.85 0 0) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: oklch(0.85 0 0);
+  border-radius: 999px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Smooth view transitions */
+main {
+  animation: viewFade 0.25s ease-out;
+}
+@keyframes viewFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Print stylesheet — clean product datasheet output */
+@media print {
+  /* hide chrome */
+  header,
+  footer,
+  [aria-label="Product quick actions"],
+  [role="dialog"],
+  [data-radix-popper-wrapper],
+  button[aria-label="Open menu"],
+  button[aria-label="Toggle theme"],
+  button[aria-label="Back to top"],
+  button[aria-label="Chat on WhatsApp"],
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* use the page background, full width, no shadows */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  main {
+    animation: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  section,
+  div {
+    box-shadow: none !important;
+  }
+
+  /* keep product images and key colors where meaningful */
+  img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* expand the product detail two-column layout for print */
+  .grid {
+    display: block !important;
+  }
+
+  /* avoid breaking rows across pages */
+  dl,
+  table,
+  figure {
+    break-inside: avoid;
+  }
+}
