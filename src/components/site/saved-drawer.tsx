@@ -107,7 +107,7 @@ export function SavedDrawer() {
           <div className="flex items-center justify-between">
             <div>
               <SheetTitle className="flex items-center gap-2 text-lg">
-                <ShoppingBag className="h-5 w-5 text-amber-brand" />
+                <ShoppingBag className="h-5 w-5 text-gold" />
                 My RFQ List
               </SheetTitle>
               <SheetDescription className="mt-1">
@@ -126,7 +126,7 @@ export function SavedDrawer() {
 
         {done ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-            <CheckCircle2 className="h-14 w-14 text-emerald-500" />
+            <CheckCircle2 className="h-14 w-14 text-success" />
             <h3 className="text-lg font-bold">Bulk RFQ sent!</h3>
             <p className="max-w-xs text-sm text-muted-foreground">
               Our procurement team will respond within one business hour with pricing and
@@ -214,7 +214,7 @@ export function SavedDrawer() {
                         </div>
                         <button
                           onClick={() => removeSaved(s.id)}
-                          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-error hover:bg-error/10 dark:hover:bg-error/10"
                           aria-label="Remove from list"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -280,7 +280,7 @@ export function SavedDrawer() {
               <Button
                 onClick={submit}
                 disabled={loading}
-                className="w-full bg-amber-brand text-navy hover:brightness-95"
+                className="w-full bg-gold text-navy hover:brightness-95"
               >
                 {loading ? (
                   <>
@@ -295,7 +295,7 @@ export function SavedDrawer() {
               </Button>
               <button
                 onClick={clearSaved}
-                className="mt-2 w-full text-center text-xs text-muted-foreground hover:text-rose-500"
+                className="mt-2 w-full text-center text-xs text-muted-foreground hover:text-error"
               >
                 Clear all
               </button>

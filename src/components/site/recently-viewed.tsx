@@ -16,14 +16,14 @@ export function RecentlyViewed() {
       <div className="mx-auto max-w-7xl px-4">
         <div className="mb-6 flex items-end justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy/10 text-navy">
               <History className="h-5 w-5" />
             </span>
             <div>
               <h2 className="text-xl font-extrabold tracking-tight text-navy sm:text-2xl">
                 Recently viewed
               </h2>
-              <p className="text-xs text-slate-500">Pick up where you left off</p>
+              <p className="text-xs text-muted-foreground">Pick up where you left off</p>
             </div>
           </div>
           <Button variant="outline" size="sm" onClick={() => go({ name: 'catalog' })}>
@@ -54,10 +54,10 @@ export function RecentlyViewed() {
                 )}
               </div>
               <div className="flex flex-col gap-0.5">
-                <p className="line-clamp-2 text-xs font-semibold leading-snug text-slate-800">
+                <p className="line-clamp-2 text-xs font-semibold leading-snug text-foreground">
                   {p.name}
                 </p>
-                <p className="truncate text-[10px] text-slate-400">
+                <p className="truncate text-[10px] text-muted-foreground">
                   {p.brand || 'OEM-equivalent'}
                 </p>
               </div>

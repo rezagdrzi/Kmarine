@@ -23,14 +23,14 @@ export function Brands({ catalog }: { catalog: CatalogData | null }) {
             <button
               key={b.id}
               onClick={() => go({ name: 'catalog', brand: b.slug })}
-              className="group flex h-20 flex-col items-center justify-center rounded-xl border border-border bg-slate-50/60 px-2 text-center transition-all hover:-translate-y-0.5 hover:border-amber-brand hover:bg-amber-brand/5 hover:shadow-sm"
+              className="group flex h-20 flex-col items-center justify-center rounded-xl border border-border bg-sand/60 px-2 text-center transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/5 hover:shadow-sm"
               title={`Browse ${b.name} parts`}
             >
-              <span className="text-sm font-bold tracking-tight text-slate-800 group-hover:text-amber-700">
+              <span className="text-sm font-bold tracking-tight text-foreground group-hover:text-gold">
                 {b.name}
               </span>
               {b.country && (
-                <span className="mt-0.5 text-[10px] uppercase tracking-wide text-slate-400">
+                <span className="mt-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                   {b.country}
                 </span>
               )}

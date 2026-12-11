@@ -49,8 +49,8 @@ export function NewsletterSignup() {
 
   if (done) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
-        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+      <div className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-xs text-mist">
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-mist" />
         You&apos;re subscribed. Welcome aboard.
       </div>
     );
@@ -58,20 +58,20 @@ export function NewsletterSignup() {
 
   return (
     <form onSubmit={onSubmit} className="relative w-full max-w-sm">
-      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mist/70" />
       <Input
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Your email address"
         aria-label="Email for newsletter"
-        className="h-10 border-white/15 bg-white/5 pl-9 pr-24 text-sm text-white placeholder:text-slate-400 focus:border-amber-brand focus-visible:border-amber-brand"
+        className="h-10 border-white/15 bg-white/5 pl-9 pr-24 text-sm text-white placeholder:text-mist/60 focus:border-gold focus-visible:border-gold"
       />
       <Button
         type="submit"
         disabled={loading}
         size="sm"
-        className="absolute right-1 top-1/2 h-8 -translate-y-1/2 bg-amber-brand px-2.5 text-xs text-white hover:bg-amber-600"
+        className="absolute right-1 top-1/2 h-8 -translate-y-1/2 bg-gold px-2.5 text-xs text-navy hover:brightness-95"
       >
         {loading ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />

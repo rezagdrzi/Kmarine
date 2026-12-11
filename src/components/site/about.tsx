@@ -26,31 +26,31 @@ export function About({ catalog }: { catalog: CatalogData | null }) {
             </div>
             <div className="absolute -bottom-6 -right-2 hidden rounded-2xl border border-border bg-white p-5 shadow-xl sm:block">
               <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy/10 text-navy">
                   <Package className="h-6 w-6" />
                 </span>
                 <div>
                   <p className="text-2xl font-extrabold text-navy">15,000+</p>
-                  <p className="text-xs text-slate-500">Line items ready to ship</p>
+                  <p className="text-xs text-muted-foreground">Line items ready to ship</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-navy">
               About ABC Marine
             </p>
             <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
               A marine spare parts partner you can trust
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Founded in 2008, ABC Marine Spare Part is an independent supplier of genuine,
               OEM-equivalent and reconditioned spare parts for the global shipping industry.
               Headquartered in Dubai Maritime City with bonded warehouses in Rotterdam, Singapore
               and Houston, we deliver to vessels at any port worldwide — usually within 48 hours.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               Our team of marine engineers and procurement specialists combines decades of hands-on
               sea-going experience with deep supply-chain expertise. We don&apos;t just sell parts —
               we help you select the right solution for your operational and budget requirements.
@@ -65,8 +65,8 @@ export function About({ catalog }: { catalog: CatalogData | null }) {
                 'Transparent documentation & traceability',
                 'Vendor-managed inventory programs',
               ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-brand" />
+                <li key={f} className="flex items-start gap-2 text-sm text-foreground">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                   {f}
                 </li>
               ))}
@@ -104,11 +104,11 @@ function Pill({
 }) {
   return (
     <div className="flex flex-col items-start gap-1">
-      <span className="flex items-center gap-1.5 text-amber-600">
+      <span className="flex items-center gap-1.5 text-navy">
         <IconC className="h-4 w-4" />
         <span className="text-xl font-extrabold text-navy">{value}</span>
       </span>
-      <span className="text-xs text-slate-500">{label}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
     </div>
   );
 }

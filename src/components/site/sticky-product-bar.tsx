@@ -54,7 +54,7 @@ export function StickyProductBar({ product }: { product: Product }) {
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-mono">SKU {product.sku}</span>
             <span aria-hidden>·</span>
-            <span className={product.inStock ? 'text-emerald-600' : 'text-amber-brand'}>
+            <span className={product.inStock ? 'text-success' : 'text-navy'}>
               {product.inStock ? `In stock (${product.stockQty})` : 'On request'}
             </span>
           </div>
@@ -74,7 +74,7 @@ export function StickyProductBar({ product }: { product: Product }) {
         >
           {isSaved ? (
             <>
-              <Check className="mr-1.5 h-4 w-4 text-emerald-500" /> Saved
+              <Check className="mr-1.5 h-4 w-4 text-success" /> Saved
             </>
           ) : (
             <>
@@ -84,7 +84,7 @@ export function StickyProductBar({ product }: { product: Product }) {
         </Button>
         <Button
           size="sm"
-          className="shrink-0 bg-amber-brand text-navy hover:brightness-95"
+          className="shrink-0 bg-gold text-navy hover:brightness-95"
           onClick={() =>
             openRfq({ partName: product.name, partSku: product.sku, productId: product.id })
           }

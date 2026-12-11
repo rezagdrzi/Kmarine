@@ -36,7 +36,7 @@ export function ShareBar({ name, slug }: { name: string; slug: string }) {
 
   return (
     <div className="flex items-center gap-1.5">
-      <span className="mr-1 text-xs font-medium text-slate-500">Share:</span>
+      <span className="mr-1 text-xs font-medium text-muted-foreground">Share:</span>
       <Button
         variant="outline"
         size="sm"
@@ -46,7 +46,7 @@ export function ShareBar({ name, slug }: { name: string; slug: string }) {
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-emerald-500" /> Copied
+            <Check className="h-3.5 w-3.5 text-success" /> Copied
           </>
         ) : (
           <>
@@ -68,7 +68,7 @@ export function ShareBar({ name, slug }: { name: string; slug: string }) {
               rel="noopener noreferrer"
               className="flex items-center gap-2"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-500" /> WhatsApp
+              <MessageCircle className="h-4 w-4 text-success" /> WhatsApp
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
@@ -76,11 +76,11 @@ export function ShareBar({ name, slug }: { name: string; slug: string }) {
               href={`mailto:?subject=${mailSubject}&body=${mailBody}`}
               className="flex items-center gap-2"
             >
-              <Mail className="h-4 w-4 text-amber-brand" /> Email
+              <Mail className="h-4 w-4 text-gold" /> Email
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem onClick={copy} className="flex items-center gap-2">
-            <Link2 className="h-4 w-4 text-slate-500" /> Copy link
+            <Link2 className="h-4 w-4 text-muted-foreground" /> Copy link
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

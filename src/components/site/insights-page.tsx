@@ -56,18 +56,18 @@ export function InsightsPage({
     <div className="bg-white">
       {/* hero */}
       <section className="relative isolate overflow-hidden bg-navy-deep py-16 text-white">
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-500/15 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-gold/15 via-transparent to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-amber-brand/15 text-amber-brand">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
             <Newspaper className="h-6 w-6" />
           </span>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-amber-brand">
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
             ABC Marine Insights
           </p>
           <h1 className="mt-1 text-4xl font-extrabold tracking-tight sm:text-5xl">
             Field notes for marine operations
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-mist/80">
             Practical guidance on maintenance, procurement, compliance and breakdown response —
             written by our engineers and procurement specialists from the front line.
           </p>
@@ -81,8 +81,8 @@ export function InsightsPage({
             onClick={() => setCategory(undefined)}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
               !category
-                ? 'bg-navy text-white'
-                : 'border border-border text-slate-600 hover:bg-slate-100 dark:text-slate-300'
+                ? 'bg-navy-deep text-white'
+                : 'border border-border text-muted-foreground hover:bg-mist dark:text-mist'
             }`}
           >
             All
@@ -93,8 +93,8 @@ export function InsightsPage({
               onClick={() => setCategory(c)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 category === c
-                  ? 'bg-navy text-white'
-                  : 'border border-border text-slate-600 hover:bg-slate-100 dark:text-slate-300'
+                  ? 'bg-navy-deep text-white'
+                  : 'border border-border text-muted-foreground hover:bg-mist dark:text-mist'
               }`}
             >
               {c}
@@ -128,13 +128,13 @@ export function InsightsPage({
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
-                  <span className="absolute left-4 top-4 rounded-full bg-amber-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+                  <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-navy">
                     Featured
                   </span>
                 </div>
                 <div className="flex flex-col gap-3 p-7">
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <span className="font-semibold text-amber-600">{featured.category}</span>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="font-semibold text-navy">{featured.category}</span>
                     <span>·</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3 w-3" /> {featured.readMinutes} min read
@@ -143,9 +143,9 @@ export function InsightsPage({
                   <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-navy">
                     {featured.title}
                   </h2>
-                  <p className="text-sm leading-relaxed text-slate-600">{featured.excerpt}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{featured.excerpt}</p>
                   {featured.author && (
-                    <p className="text-xs text-slate-500">By {featured.author}</p>
+                    <p className="text-xs text-muted-foreground">By {featured.author}</p>
                   )}
                   <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
                     Read article <ArrowRight className="h-4 w-4" />
@@ -174,8 +174,8 @@ export function InsightsPage({
                     )}
                   </div>
                   <div className="flex flex-1 flex-col gap-2 p-5">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <span className="font-semibold text-amber-600">{a.category}</span>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <span className="font-semibold text-navy">{a.category}</span>
                       <span>·</span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3 w-3" /> {a.readMinutes} min
@@ -184,7 +184,7 @@ export function InsightsPage({
                     <h3 className="line-clamp-2 text-base font-bold leading-snug text-navy">
                       {a.title}
                     </h3>
-                    <p className="line-clamp-3 text-xs leading-relaxed text-slate-600">
+                    <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                       {a.excerpt}
                     </p>
                     <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-primary">

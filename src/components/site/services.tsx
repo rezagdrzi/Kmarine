@@ -27,18 +27,18 @@ export function Services({ catalog }: { catalog: CatalogData | null }) {
           {services.map((s) => (
             <Card
               key={s.id}
-              className="group flex flex-col gap-3 border-white/10 bg-white/5 p-6 text-white backdrop-blur transition-all hover:-translate-y-1 hover:border-amber-brand/40 hover:bg-white/10"
+              className="group flex flex-col gap-3 border-white/10 bg-white/5 p-6 text-white backdrop-blur transition-all hover:-translate-y-1 hover:border-gold/40 hover:bg-white/10"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-brand/15 text-amber-brand">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
                 <Icon name={s.icon} className="h-6 w-6" />
               </span>
               <h3 className="text-lg font-bold">{s.title}</h3>
-              <p className="text-sm leading-relaxed text-slate-300">{s.description}</p>
+              <p className="text-sm leading-relaxed text-mist/80">{s.description}</p>
               {s.features?.length > 0 && (
                 <ul className="mt-1 space-y-1.5">
                   {s.features.slice(0, 4).map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-xs text-slate-300">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-brand" />
+                    <li key={f} className="flex items-start gap-2 text-xs text-mist/80">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
                       {f}
                     </li>
                   ))}
@@ -46,7 +46,7 @@ export function Services({ catalog }: { catalog: CatalogData | null }) {
               )}
               <button
                 onClick={() => openRfq()}
-                className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-amber-brand hover:gap-2 hover:text-amber-200"
+                className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-gold hover:gap-2 hover:text-mist"
               >
                 Get started <ArrowRight className="h-4 w-4 transition-all" />
               </button>
@@ -54,10 +54,10 @@ export function Services({ catalog }: { catalog: CatalogData | null }) {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-gradient-to-r from-amber-500/15 to-transparent p-6 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-gradient-to-r from-gold/15 to-transparent p-6 sm:flex-row">
           <div className="max-w-xl">
             <h3 className="text-xl font-bold">Need a part urgently?</h3>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-mist/80">
               Send us your requirement list, part numbers or photos — our team responds within 30
               minutes during business hours.
             </p>
@@ -65,7 +65,7 @@ export function Services({ catalog }: { catalog: CatalogData | null }) {
           <div className="flex gap-3">
             <Button
               onClick={() => go({ name: 'contact' })}
-              className="bg-amber-brand text-navy hover:brightness-95"
+              className="bg-gold text-navy hover:brightness-95"
             >
               Contact us
             </Button>

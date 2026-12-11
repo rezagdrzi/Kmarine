@@ -21,20 +21,20 @@ export function CTA() {
       <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/75 to-navy-deep/20" />
       <div className="relative mx-auto max-w-7xl px-4">
         <div className="max-w-2xl">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-amber-brand">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
             Urgent breakdown support
           </p>
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Vessel down? We respond within 30 minutes.
           </h2>
-          <p className="mt-4 text-base text-slate-300">
+          <p className="mt-4 text-base text-mist/80">
             Send your parts list, part numbers, photos or engine model — our engineers will source,
             price and dispatch the required spares by the fastest route to your next port of call.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button
               onClick={() => openRfq()}
-              className="bg-amber-brand text-navy hover:brightness-95"
+              className="bg-gold text-navy hover:brightness-95"
             >
               Send urgent request <ArrowRight className="ml-1.5 h-4 w-4" />
             </Button>

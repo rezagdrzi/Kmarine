@@ -13,16 +13,16 @@ export function Testimonials({ catalog }: { catalog: CatalogData | null }) {
   if (items.length === 0) return null;
 
   return (
-    <section className="bg-slate-50 py-16 md:py-24" id="testimonials">
+    <section className="bg-sand py-16 md:py-24" id="testimonials">
       <div className="mx-auto max-w-7xl px-4">
         <div className="mb-10 text-center">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-navy">
             Customer voices
           </p>
           <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
             Trusted by fleet owners &amp; managers
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-slate-600">
+          <p className="mx-auto mt-3 max-w-2xl text-base text-muted-foreground">
             We measure our success by the uptime of our customers&apos; vessels. Here is what they
             say about working with ABC Marine.
           </p>
@@ -31,27 +31,27 @@ export function Testimonials({ catalog }: { catalog: CatalogData | null }) {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-2">
           {items.map((t) => (
             <Card key={t.id} className="relative flex flex-col gap-4 p-6">
-              <Quote className="absolute right-4 top-4 h-10 w-10 text-amber-100" />
+              <Quote className="absolute right-4 top-4 h-10 w-10 text-mist" />
               <div className="flex items-center gap-1">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
                     className={`h-4 w-4 ${
-                      i < t.rating ? 'fill-amber-400 text-amber-brand' : 'text-slate-300'
+                      i < t.rating ? 'fill-gold text-gold' : 'text-mist/60'
                     }`}
                   />
                 ))}
               </div>
-              <p className="relative text-sm leading-relaxed text-slate-700">
+              <p className="relative text-sm leading-relaxed text-foreground">
                 &ldquo;{t.content}&rdquo;
               </p>
               <div className="mt-auto flex items-center gap-3 border-t pt-4">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-navy-lighter to-slate-900 text-sm font-bold text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-navy to-navy-deep text-sm font-bold text-white">
                   {t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-navy">{t.name}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     {t.role}
                     {t.company ? `, ${t.company}` : ''}
                   </p>

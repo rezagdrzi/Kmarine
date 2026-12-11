@@ -101,27 +101,27 @@ export function Catalog({
   const hasFilters = category || brand || q || inStockOnly;
 
   return (
-    <div className="bg-slate-50">
+    <div className="bg-sand">
       {/* page header */}
       <div className="border-b bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8">
-          <nav className="mb-3 flex items-center gap-1.5 text-xs text-slate-500">
+          <nav className="mb-3 flex items-center gap-1.5 text-xs text-muted-foreground">
             <button onClick={() => go({ name: 'home' })} className="hover:text-primary">
               Home
             </button>
             <ChevronRight className="h-3 w-3" />
-            <span className="text-slate-700">Products</span>
+            <span className="text-foreground">Products</span>
             {activeCat && (
               <>
                 <ChevronRight className="h-3 w-3" />
-                <span className="text-slate-700">{activeCat.name}</span>
+                <span className="text-foreground">{activeCat.name}</span>
               </>
             )}
           </nav>
           <h1 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
             {activeCat ? activeCat.name : q ? `Search: “${q}”` : 'Marine spare parts catalog'}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             {activeCat?.description ||
               'Browse our full range of genuine, OEM-equivalent and reconditioned marine spare parts. Use the filters to narrow by category, brand or availability.'}
           </p>
@@ -129,7 +129,7 @@ export function Catalog({
           {/* search + sort bar */}
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={q ?? ''}
                 onChange={(e) => {
@@ -142,7 +142,7 @@ export function Catalog({
               {q && (
                 <button
                   onClick={() => setQ(undefined)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-mist"
                   aria-label="Clear search"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -177,7 +177,7 @@ export function Catalog({
                   className={`flex h-8 w-8 items-center justify-center rounded transition ${
                     viewMode === 'grid'
                       ? 'bg-navy text-white'
-                      : 'text-slate-500 hover:bg-slate-100'
+                      : 'text-muted-foreground hover:bg-mist'
                   }`}
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -189,7 +189,7 @@ export function Catalog({
                   className={`flex h-8 w-8 items-center justify-center rounded transition ${
                     viewMode === 'list'
                       ? 'bg-navy text-white'
-                      : 'text-slate-500 hover:bg-slate-100'
+                      : 'text-muted-foreground hover:bg-mist'
                   }`}
                 >
                   <List className="h-4 w-4" />
@@ -215,7 +215,7 @@ export function Catalog({
               </div>
 
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   Categories
                 </p>
                 <div className="space-y-1">
@@ -235,7 +235,7 @@ export function Catalog({
                         setPage(1);
                       }}
                       className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm transition hover:bg-accent ${
-                        category === c.slug ? 'bg-primary/10 font-medium text-primary' : 'text-slate-600'
+                        category === c.slug ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'
                       }`}
                     >
                       <Icon name={c.icon} className="h-4 w-4 shrink-0" />
@@ -246,7 +246,7 @@ export function Catalog({
               </div>
 
               <div className="border-t border-border pt-5">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   Brands
                 </p>
                 {/* All brands trigger — toggles the brand list open/closed */}
@@ -256,12 +256,12 @@ export function Catalog({
                   aria-expanded={brandExpanded}
                   aria-controls="catalog-brand-list"
                   className={`flex w-full items-center justify-between rounded-md px-2 py-2 text-left text-sm transition hover:bg-accent ${
-                    !brand ? 'bg-primary/10 font-medium text-primary' : 'text-slate-600'
+                    !brand ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'
                   }`}
                 >
                   <span>All brands</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 ease-out ${
+                    className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-out ${
                       brandExpanded ? 'rotate-180' : ''
                     }`}
                     aria-hidden
@@ -290,7 +290,7 @@ export function Catalog({
                             className={`flex w-full items-center rounded-md px-2 py-2 text-left text-sm transition hover:bg-accent ${
                               active
                                 ? 'bg-primary/10 font-medium text-primary'
-                                : 'text-slate-600'
+                                : 'text-muted-foreground'
                             }`}
                           >
                             <span className="min-w-0 flex-1 truncate">{b.name}</span>
@@ -312,7 +312,7 @@ export function Catalog({
                       setPage(1);
                     }}
                   />
-                  <Label htmlFor="inStock" className="text-sm text-slate-700">
+                  <Label htmlFor="inStock" className="text-sm text-foreground">
                     In stock only
                   </Label>
                 </div>
@@ -343,7 +343,7 @@ export function Catalog({
               </div>
             )}
 
-            <div className="mb-4 flex items-center justify-between text-sm text-slate-500">
+            <div className="mb-4 flex items-center justify-between text-sm text-muted-foreground">
               <span>
                 {loading ? 'Loading…' : `${data?.total ?? 0} product${(data?.total ?? 0) === 1 ? '' : 's'}`}
               </span>
@@ -427,7 +427,7 @@ function FilterRow({
     <button
       onClick={onClick}
       className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm transition hover:bg-accent ${
-        active ? 'bg-primary/10 font-medium text-primary' : 'text-slate-600'
+        active ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'
       }`}
     >
       <span>{label}</span>
@@ -454,7 +454,7 @@ function EmptyState({ onReset }: { onReset: () => void }) {
         <Package className="h-7 w-7" />
       </span>
       <p className="text-base font-semibold text-navy">No products found</p>
-      <p className="max-w-sm text-sm text-slate-500">
+      <p className="max-w-sm text-sm text-muted-foreground">
         Try adjusting your filters or search terms. If you can&apos;t find a specific part, send us
         a request and we&apos;ll source it for you.
       </p>

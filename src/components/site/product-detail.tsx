@@ -76,7 +76,7 @@ export function ProductDetail({ slug }: { slug: string }) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
         <h1 className="text-2xl font-bold">Product not found</h1>
-        <p className="mt-2 text-slate-500">
+        <p className="mt-2 text-muted-foreground">
           The product you are looking for may have been moved or is no longer available.
         </p>
         <Button className="mt-6" onClick={() => go({ name: 'catalog' })}>
@@ -90,7 +90,7 @@ export function ProductDetail({ slug }: { slug: string }) {
     <div className="bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8">
         {/* breadcrumb */}
-        <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+        <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           <button onClick={() => go({ name: 'home' })} className="hover:text-primary">
             Home
           </button>
@@ -110,13 +110,13 @@ export function ProductDetail({ slug }: { slug: string }) {
             </>
           )}
           <ChevronRight className="h-3 w-3" />
-          <span className="truncate text-slate-700">{product.name}</span>
+          <span className="truncate text-foreground">{product.name}</span>
         </nav>
 
         <Button
           variant="ghost"
           size="sm"
-          className="mb-4 -ml-2 text-slate-500"
+          className="mb-4 -ml-2 text-muted-foreground"
           onClick={() => go({ name: 'catalog', category: product.category?.slug })}
         >
           <ArrowLeft className="mr-1.5 h-4 w-4" /> Back to {product.category?.name || 'catalog'}
@@ -136,7 +136,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.certifications.map((c) => (
                   <Badge key={c} variant="secondary" className="gap-1 py-1.5">
-                    <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                    <ShieldCheck className="h-3 w-3 text-success" />
                     {c}
                   </Badge>
                 ))}
@@ -159,8 +159,8 @@ export function ProductDetail({ slug }: { slug: string }) {
 
           {/* info */}
           <div className="flex flex-col">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              {product.brand && <span className="font-medium text-slate-700">{product.brand.name}</span>}
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              {product.brand && <span className="font-medium text-foreground">{product.brand.name}</span>}
               {product.origin && (
                 <>
                   <span>·</span>
@@ -177,15 +177,15 @@ export function ProductDetail({ slug }: { slug: string }) {
 
             <div className="mt-2 flex items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-1">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-brand" />
+                <Star className="h-4 w-4 fill-gold text-gold" />
                 <span className="font-semibold text-navy">{product.rating.toFixed(1)}</span>
-                <span className="text-slate-500">({product.reviewCount} reviews)</span>
+                <span className="text-muted-foreground">({product.reviewCount} reviews)</span>
               </span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
                   product.inStock
-                    ? 'bg-emerald-100 text-emerald-700'
-                    : 'bg-rose-100 text-rose-700'
+                    ? 'bg-success/10 text-success'
+                    : 'bg-error/10 text-error'
                 }`}
               >
                 {product.inStock ? <CheckCircle2 className="h-3 w-3" /> : <AlertCircle className="h-3 w-3" />}
@@ -194,7 +194,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             </div>
 
             {product.shortDescription && (
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 {product.shortDescription}
               </p>
             )}
@@ -207,26 +207,26 @@ export function ProductDetail({ slug }: { slug: string }) {
                 { icon: Package, label: 'Weight', value: product.weight },
                 { icon: Clock, label: 'Dimensions', value: product.dimensions },
               ].map((f) => (
-                <div key={f.label} className="rounded-xl border border-border bg-slate-50/60 p-3">
-                  <span className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <div key={f.label} className="rounded-xl border border-border bg-sand/60 p-3">
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <f.icon className="h-3.5 w-3.5" /> {f.label}
                   </span>
-                  <p className="mt-0.5 text-sm font-semibold text-slate-800">{f.value || '—'}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-foreground">{f.value || '—'}</p>
                 </div>
               ))}
             </div>
 
             {/* price + cta */}
-            <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-mist bg-sand p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-amber-700">Price</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-navy">Price</p>
                 <p className="text-2xl font-extrabold text-navy">{product.price || 'On Request'}</p>
-                <p className="text-xs text-slate-500">Volume &amp; fleet discounts available</p>
+                <p className="text-xs text-muted-foreground">Volume &amp; fleet discounts available</p>
               </div>
               <div className="flex flex-col gap-2">
                 <Button
                   size="lg"
-                  className="bg-amber-brand text-navy hover:brightness-95"
+                  className="bg-gold text-navy hover:brightness-95"
                   onClick={() =>
                     openRfq({ partName: product.name, partSku: product.sku, productId: product.id })
                   }
@@ -241,7 +241,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                   >
                     {isSaved ? (
                       <>
-                        <Check className="mr-1.5 h-4 w-4 text-emerald-500" /> Saved to list
+                        <Check className="mr-1.5 h-4 w-4 text-success" /> Saved to list
                       </>
                     ) : (
                       <>
@@ -273,7 +273,7 @@ export function ProductDetail({ slug }: { slug: string }) {
         {/* tabbed info */}
         <div className="mt-12">
           <Tabs defaultValue="description" className="w-full">
-            <TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border border-border bg-slate-50/60 p-1 sm:w-auto">
+            <TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border border-border bg-sand/60 p-1 sm:w-auto">
               <TabsTrigger value="description" className="data-[state=active]:bg-white data-[state=active]:text-navy data-[state=active]:shadow-sm">
                 Description
               </TabsTrigger>
@@ -292,13 +292,13 @@ export function ProductDetail({ slug }: { slug: string }) {
               <p className="article-body whitespace-pre-line">{product.description}</p>
               {product.tags?.length > 0 && (
                 <div className="mt-5 border-t border-border pt-4">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Tags</p>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tags</p>
                   <div className="flex flex-wrap gap-2">
                     {product.tags.map((t) => (
                       <button
                         key={t}
                         onClick={() => go({ name: 'catalog', q: t })}
-                        className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600 hover:bg-amber-brand/15 hover:text-amber-brand dark:bg-slate-800"
+                        className="rounded-full bg-mist px-2.5 py-1 text-xs text-muted-foreground hover:bg-gold/15 hover:text-gold dark:bg-white/10"
                       >
                         #{t}
                       </button>
@@ -319,7 +319,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                   ))}
                 </dl>
               ) : (
-                <p className="text-sm text-slate-500">No specifications listed.</p>
+                <p className="text-sm text-muted-foreground">No specifications listed.</p>
               )}
               <Button
                 variant="outline"
@@ -336,13 +336,13 @@ export function ProductDetail({ slug }: { slug: string }) {
               {product.applications?.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
                   {product.applications.map((a) => (
-                    <Badge key={a} variant="outline" className="border-amber-brand/40 text-sm">
+                    <Badge key={a} variant="outline" className="border-gold/40 text-sm">
                       {a}
                     </Badge>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-slate-500">No specific applications listed.</p>
+                <p className="text-sm text-muted-foreground">No specific applications listed.</p>
               )}
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
@@ -351,8 +351,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                   { label: 'Weight', value: product.weight },
                   { label: 'Dimensions', value: product.dimensions },
                 ].map((f) => (
-                  <div key={f.label} className="rounded-lg border border-border bg-slate-50/60 p-3 dark:bg-slate-900/40">
-                    <p className="text-[11px] uppercase tracking-wide text-slate-400">{f.label}</p>
+                  <div key={f.label} className="rounded-lg border border-border bg-sand/60 p-3 dark:bg-white/10">
+                    <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{f.label}</p>
                     <p className="mt-0.5 text-sm font-semibold text-navy">{f.value || '—'}</p>
                   </div>
                 ))}
@@ -364,13 +364,13 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <div className="flex flex-wrap gap-2">
                   {product.certifications.map((c) => (
                     <Badge key={c} variant="secondary" className="gap-1 py-1.5">
-                      <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                      <ShieldCheck className="h-3 w-3 text-success" />
                       {c}
                     </Badge>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-slate-500">No certifications listed.</p>
+                <p className="text-sm text-muted-foreground">No certifications listed.</p>
               )}
               <p className="mt-4 text-xs text-muted-foreground">
                 Certificates of conformity and origin are supplied on request with every shipment.
@@ -405,9 +405,9 @@ export function ProductDetail({ slug }: { slug: string }) {
 
 function Trust({ icon: IconC, label }: { icon: any; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-slate-50/60 p-3">
-      <IconC className="h-5 w-5 text-amber-600" />
-      <span className="text-[11px] font-medium text-slate-600">{label}</span>
+    <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-sand/60 p-3">
+      <IconC className="h-5 w-5 text-gold" />
+      <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
     </div>
   );
 }

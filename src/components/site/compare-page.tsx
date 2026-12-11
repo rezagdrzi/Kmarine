@@ -73,19 +73,19 @@ export function ComparePage() {
   ];
 
   return (
-    <div className="bg-slate-50">
+    <div className="bg-sand">
       {/* header */}
       <div className="border-b bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy/10 text-navy">
               <GitCompare className="h-6 w-6" />
             </span>
             <div>
               <h1 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
                 Compare parts
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Side-by-side comparison of up to 4 products. Add parts from any catalog card.
               </p>
             </div>
@@ -104,7 +104,7 @@ export function ComparePage() {
               <GitCompare className="h-8 w-8" />
             </span>
             <h2 className="text-lg font-bold text-navy">Nothing to compare yet</h2>
-            <p className="max-w-sm text-sm text-slate-500">
+            <p className="max-w-sm text-sm text-muted-foreground">
               Tap the compare icon on any product to add it here. Select 2–4 parts to see their
               specifications side by side.
             </p>
@@ -115,7 +115,7 @@ export function ComparePage() {
         ) : (
           <>
             <div className="mb-4 flex items-center justify-between">
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-muted-foreground">
                 {products.length} of 4 selected
               </p>
               <div className="flex gap-2">
@@ -125,7 +125,7 @@ export function ComparePage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-rose-500 hover:bg-rose-50"
+                  className="text-error hover:bg-error/10"
                   onClick={clearCompare}
                 >
                   Clear all
@@ -140,14 +140,14 @@ export function ComparePage() {
                 style={{ gridTemplateColumns: `220px repeat(${products.length}, minmax(240px, 1fr))` }}
               >
                 {/* header row: product cards */}
-                <div className="border-b border-r border-border bg-slate-50/60 p-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <div className="border-b border-r border-border bg-sand/60 p-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   Product
                 </div>
                 {products.map((p) => (
                   <div key={p.id} className="relative border-b border-l border-border p-4">
                     <button
                       onClick={() => toggleCompare(p.slug)}
-                      className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-500"
+                      className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-error/10 hover:text-error"
                       aria-label="Remove from compare"
                     >
                       <X className="h-4 w-4" />
@@ -178,7 +178,7 @@ export function ComparePage() {
                     <div className="mt-2 flex gap-1.5">
                       <Button
                         size="sm"
-                        className="h-7 flex-1 bg-amber-brand text-xs text-white hover:bg-amber-600"
+                        className="h-7 flex-1 bg-gold text-xs text-navy hover:brightness-95"
                         onClick={() =>
                           openRfq({ partName: p.name, partSku: p.sku, productId: p.id })
                         }
@@ -203,8 +203,8 @@ export function ComparePage() {
                     {products.map((p) => (
                       <div
                         key={p.id}
-                        className={`border-l border-border px-4 py-2.5 text-sm text-slate-700 ${
-                          i % 2 === 1 ? 'bg-slate-50/40' : ''
+                        className={`border-l border-border px-4 py-2.5 text-sm text-foreground ${
+                          i % 2 === 1 ? 'bg-sand/40' : ''
                         }`}
                       >
                         {row.get(p)}
@@ -215,8 +215,8 @@ export function ComparePage() {
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-400">
-              <Check className="h-3.5 w-3.5 text-emerald-500" /> Best for spec parity
+            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+              <Check className="h-3.5 w-3.5 text-success" /> Best for spec parity
               <Minus className="ml-3 h-3.5 w-3.5" /> Indicates a field is not specified
             </div>
           </>
@@ -238,8 +238,8 @@ function Row({
   return (
     <>
       <div
-        className={`border-r border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 ${
-          alt ? 'bg-slate-50/40' : ''
+        className={`border-r border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground ${
+          alt ? 'bg-sand/40' : ''
         }`}
       >
         {label}

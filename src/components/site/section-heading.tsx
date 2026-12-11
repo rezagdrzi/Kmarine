@@ -2,7 +2,7 @@
 
 /**
  * Consistent section heading for the ABC Marine design system.
- * Eyebrow label (amber, uppercase) + title + short amber underline bar + optional description.
+ * Eyebrow label (navy on light sections, gold on dark) + title + champagne gold underline bar + optional description.
  */
 export function SectionHeading({
   eyebrow,
@@ -27,7 +27,7 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={`mb-2 text-xs font-semibold uppercase tracking-[0.18em] ${
-            light ? 'text-amber-brand' : 'text-amber-brand'
+            light ? 'text-gold' : 'text-navy'
           }`}
         >
           {eyebrow}
@@ -41,7 +41,7 @@ export function SectionHeading({
         {title}
       </h2>
       <span
-        className={`mt-3 block h-1 w-14 rounded-full bg-amber-brand ${
+        className={`mt-3 block h-1 w-14 rounded-full bg-gold ${
           centered ? 'mx-auto' : ''
         }`}
         aria-hidden
@@ -49,7 +49,7 @@ export function SectionHeading({
       {description && (
         <p
           className={`mt-4 text-base ${
-            light ? 'text-slate-300' : 'text-muted-foreground'
+            light ? 'text-mist/80' : 'text-muted-foreground'
           }`}
         >
           {description}

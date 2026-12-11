@@ -54,21 +54,21 @@ export function Faq() {
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid gap-10 lg:grid-cols-[360px_1fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy/10 text-navy">
               <MessageCircleQuestion className="h-6 w-6" />
             </span>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">
+            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-navy">
               Frequently asked
             </p>
             <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
               Questions, answered
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-3 text-base text-muted-foreground">
               Everything you need to know about sourcing marine spare parts with ABC Marine.
               Can&apos;t find your answer? Our team is one message away.
             </p>
             <div className="mt-6 flex flex-col gap-2">
-              <Button onClick={() => openRfq()} className="bg-amber-brand text-navy hover:brightness-95">
+              <Button onClick={() => openRfq()} className="bg-gold text-navy hover:brightness-95">
                 <HelpCircle className="mr-1.5 h-4 w-4" /> Ask a question
               </Button>
               <Button variant="outline" onClick={() => go({ name: 'contact' })}>
@@ -77,7 +77,7 @@ export function Faq() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-slate-50/40 p-2">
+          <div className="rounded-2xl border border-border bg-sand/40 p-2">
             <Accordion type="single" collapsible className="w-full">
               {FAQS.map((f, i) => (
                 <AccordionItem
@@ -88,7 +88,7 @@ export function Faq() {
                   <AccordionTrigger className="text-left text-base font-semibold text-navy hover:no-underline">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm leading-relaxed text-slate-600">
+                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>

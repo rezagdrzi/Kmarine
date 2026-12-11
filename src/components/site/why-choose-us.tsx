@@ -39,7 +39,7 @@ export function WhyChooseUs() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           {/* image side */}
           <div className="relative order-last lg:order-first">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy shadow-xl">
               <Image
                 src="/images/uploaded/02_marine_engine_closeup.jpg"
                 alt="Close-up of a marine diesel engine"
@@ -52,7 +52,7 @@ export function WhyChooseUs() {
             {/* floating stat card */}
             <div className="absolute -bottom-6 -right-2 hidden rounded-2xl border border-border bg-white p-5 shadow-xl sm:block">
               <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-brand/15 text-amber-brand">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
                   <ShieldCheck className="h-6 w-6" />
                 </span>
                 <div>
@@ -75,9 +75,9 @@ export function WhyChooseUs() {
               {PILLARS.map((p) => (
                 <div
                   key={p.title}
-                  className="group rounded-xl border border-border bg-slate-50/50 p-5 transition hover:border-amber-brand/40 hover:bg-white hover:shadow-md"
+                  className="group rounded-xl border border-border bg-sand/50 p-5 transition hover:border-gold/40 hover:bg-white hover:shadow-md"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy/10 text-navy transition group-hover:bg-amber-brand/15 group-hover:text-amber-brand">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy/10 text-navy transition group-hover:bg-gold/15 group-hover:text-gold">
                     <p.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-3 text-base font-bold text-navy">{p.title}</h3>
@@ -89,7 +89,7 @@ export function WhyChooseUs() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button className="bg-amber-brand text-navy hover:brightness-95" onClick={() => openRfq()}>
+              <Button className="bg-gold text-navy hover:brightness-95" onClick={() => openRfq()}>
                 Request a quote
               </Button>
               <Button variant="outline" onClick={() => go({ name: 'about' })}>

@@ -71,7 +71,7 @@ export function QuickView() {
         <DialogTitle className="sr-only">Quick view</DialogTitle>
         <button
           onClick={close}
-          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-500 backdrop-blur transition hover:bg-slate-100 dark:bg-navy/80"
+          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-muted-foreground backdrop-blur transition hover:bg-mist dark:bg-navy/80"
           aria-label="Close quick view"
         >
           <X className="h-4 w-4" />
@@ -101,8 +101,8 @@ export function QuickView() {
               <span
                 className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
                   product.inStock
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-rose-500 text-white'
+                    ? 'bg-success text-white'
+                    : 'bg-error text-white'
                 }`}
               >
                 {product.inStock ? <CheckCircle2 className="h-3 w-3" /> : <AlertCircle className="h-3 w-3" />}
@@ -113,7 +113,7 @@ export function QuickView() {
             {/* info */}
             <div className="flex flex-col gap-3 p-5">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <span className="font-medium text-slate-700">
+                <span className="font-medium text-foreground">
                   {product.brand?.name || 'OEM-equivalent'}
                 </span>
                 {product.origin && (
@@ -132,7 +132,7 @@ export function QuickView() {
 
               <div className="flex items-center gap-2 text-xs">
                 <span className="inline-flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-brand" />
+                  <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   <span className="font-semibold">{product.rating.toFixed(1)}</span>
                   <span className="text-muted-foreground">({product.reviewCount})</span>
                 </span>
@@ -142,20 +142,20 @@ export function QuickView() {
               </div>
 
               {product.shortDescription && (
-                <p className="line-clamp-3 text-xs leading-relaxed text-slate-600">
+                <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                   {product.shortDescription}
                 </p>
               )}
 
               {product.specs?.length > 0 && (
-                <div className="rounded-lg border border-border bg-slate-50/60 p-3 dark:bg-navy/40">
-                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                <div className="rounded-lg border border-border bg-sand/60 p-3 dark:bg-white/10">
+                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                     Key specs
                   </p>
                   <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
                     {product.specs.slice(0, 4).map((s) => (
                       <div key={s.key} className="flex flex-col">
-                        <dt className="text-slate-500">{s.key}</dt>
+                        <dt className="text-muted-foreground">{s.key}</dt>
                         <dd className="font-medium text-navy">{s.value}</dd>
                       </div>
                     ))}
@@ -167,7 +167,7 @@ export function QuickView() {
                 <div className="flex flex-wrap gap-1">
                   {product.certifications.map((c) => (
                     <Badge key={c} variant="secondary" className="gap-1 text-[10px]">
-                      <ShieldCheck className="h-2.5 w-2.5 text-emerald-600" />
+                      <ShieldCheck className="h-2.5 w-2.5 text-success" />
                       {c}
                     </Badge>
                   ))}
@@ -182,12 +182,12 @@ export function QuickView() {
                   variant="outline"
                   onClick={() => toggleSaved(product)}
                 >
-                  <Bookmark className={`mr-1.5 h-3.5 w-3.5 ${isSaved ? 'fill-amber-400 text-amber-brand' : ''}`} />
+                  <Bookmark className={`mr-1.5 h-3.5 w-3.5 ${isSaved ? 'fill-gold text-gold' : ''}`} />
                   {isSaved ? 'Saved' : 'Save'}
                 </Button>
                 <Button
                   size="sm"
-                  className="bg-amber-brand text-navy hover:brightness-95"
+                  className="bg-gold text-navy hover:brightness-95"
                   onClick={() =>
                     openRfq({
                       partName: product.name,

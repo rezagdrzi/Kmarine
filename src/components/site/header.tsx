@@ -61,30 +61,30 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* top bar */}
-      <div className="hidden border-b border-white/10 bg-navy-deep text-slate-100 md:block">
+      <div className="hidden border-b border-white/10 bg-navy-deep text-mist md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs">
           <div className="flex items-center gap-5">
             {s?.phone && (
               <span className="inline-flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5 text-amber-brand" />
+                <Phone className="h-3.5 w-3.5 text-gold" />
                 {s.phone}
               </span>
             )}
             {s?.email && (
               <span className="inline-flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5 text-amber-brand" />
+                <Mail className="h-3.5 w-3.5 text-gold" />
                 {s.email}
               </span>
             )}
             {s?.hours && (
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-amber-brand" />
+                <Clock className="h-3.5 w-3.5 text-gold" />
                 {s.hours}
               </span>
             )}
           </div>
-          <div className="inline-flex items-center gap-1.5 text-slate-300">
-            <Ship className="h-3.5 w-3.5 text-amber-brand" />
+          <div className="inline-flex items-center gap-1.5 text-mist/80">
+            <Ship className="h-3.5 w-3.5 text-gold" />
             <span>Worldwide marine spare parts supply & logistics</span>
           </div>
         </div>
@@ -92,32 +92,32 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
 
       {/* main nav */}
       <div
-        className={`border-b bg-white/95 backdrop-blur transition-shadow ${
+        className={`border-b border-mist bg-white/95 backdrop-blur transition-shadow ${
           scrolled ? 'shadow-sm' : ''
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 text-navy">
           {/* logo */}
           <button
             onClick={() => go({ name: 'home' })}
             className="flex items-center gap-2.5"
             aria-label="ABC Marine Spare Part home"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-navy to-navy-lighter text-amber-brand shadow-md">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-navy-deep to-navy text-gold shadow-md">
               <Anchor className="h-5 w-5" />
             </span>
             <span className="flex flex-col leading-tight">
               <span className="text-base font-extrabold tracking-tight text-navy">
-                ABC<span className="text-amber-brand"> Marine</span>
+                ABC<span className="text-navy"> Marine</span>
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="hidden whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:block">
                 Spare Part Supplier
               </span>
             </span>
           </button>
 
           {/* desktop nav */}
-          <NavigationMenu className="ml-2 hidden lg:flex">
+          <NavigationMenu className="ml-1 hidden xl:flex">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuLink
@@ -143,7 +143,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                         </span>
                         <span className="flex flex-col">
                           <span className="text-sm font-semibold text-navy">{c.name}</span>
-                          <span className="line-clamp-1 text-xs text-slate-500">
+                          <span className="line-clamp-1 text-xs text-muted-foreground">
                             {c.description?.slice(0, 60)}
                           </span>
                         </span>
@@ -151,7 +151,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                     ))}
                     <button
                       onClick={() => go({ name: 'catalog' })}
-                      className="col-span-2 mt-1 rounded-md bg-slate-50 p-2.5 text-center text-sm font-semibold text-primary hover:bg-slate-100"
+                      className="col-span-2 mt-1 rounded-md bg-sand p-2.5 text-center text-sm font-semibold text-primary hover:bg-mist"
                     >
                       View all categories →
                     </button>
@@ -196,14 +196,14 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink
-                  className={`${navigationMenuTriggerStyle()} gap-1.5`}
+                  className={`${navigationMenuTriggerStyle()} flex-row gap-1.5`}
                   active={isActive('requests')}
                   onClick={() => go({ name: 'requests' })}
                 >
                   <Inbox className="h-4 w-4" />
                   My Requests
                   {reqCount > 0 && (
-                    <span className="ml-0.5 rounded-full bg-amber-brand px-1.5 text-[10px] font-bold text-white">
+                    <span className="ml-0.5 rounded-full bg-gold px-1.5 text-[10px] font-bold text-navy">
                       {reqCount}
                     </span>
                   )}
@@ -215,18 +215,18 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
           {/* search (opens command palette) */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="relative ml-auto hidden flex-1 max-w-xs items-center gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground hover:bg-muted md:flex"
+            className="relative ml-auto hidden h-9 items-center gap-2 rounded-full border border-mist bg-sand/40 px-3 text-sm text-navy/75 transition hover:border-gold/50 hover:bg-sand md:flex lg:w-40 xl:w-44"
             aria-label="Open quick search"
           >
-            <Search className="h-4 w-4" />
-            <span className="flex-1 text-left">Search parts…</span>
-            <kbd className="hidden rounded border border-border bg-background px-1.5 text-[10px] font-medium lg:inline">
+            <Search className="h-4 w-4 shrink-0" />
+            <span className="hidden flex-1 whitespace-nowrap text-left lg:inline">Search parts…</span>
+            <kbd className="hidden rounded border border-mist bg-white px-1.5 text-[10px] font-medium text-navy/60 xl:inline">
               ⌘K
             </kbd>
           </button>
 
           {/* action buttons */}
-          <div className="ml-auto flex items-center gap-1.5 md:ml-2">
+          <div className="ml-auto flex items-center gap-0.5 md:ml-2">
             <Button
               variant="ghost"
               size="icon"
@@ -250,7 +250,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
             >
               <Bookmark className="h-5 w-5" />
               {savedCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-brand px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-navy">
                   {savedCount}
                 </span>
               )}
@@ -258,7 +258,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
             <ThemeToggle />
             <Button
               onClick={() => openRfq()}
-              className="hidden h-9 bg-amber-brand text-navy hover:brightness-95 sm:inline-flex"
+              className="hidden h-9 bg-gold px-3 text-navy hover:brightness-95 sm:inline-flex"
             >
               Request a Quote
             </Button>
@@ -267,14 +267,14 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
           {/* mobile menu */}
           <Sheet open={mobileNavOpen} onOpenChange={setMobileNav}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[300px] overflow-y-auto p-0">
               <div className="flex items-center justify-between border-b p-4">
                 <span className="flex items-center gap-2 font-extrabold">
-                  <Anchor className="h-5 w-5 text-amber-brand" />
+                  <Anchor className="h-5 w-5 text-gold" />
                   ABC Marine
                 </span>
                 <SheetClose asChild>
@@ -305,7 +305,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                   >
                     All Products
                   </MobileLink>
-                  <div className="mt-2 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="mt-2 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Categories
                   </div>
                   {cats.map((c) => (
@@ -318,7 +318,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                       {c.name}
                     </button>
                   ))}
-                  <div className="mt-2 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="mt-2 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Company
                   </div>
                   <MobileLink active={isActive('services')} onClick={() => go({ name: 'services' })}>
@@ -349,7 +349,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                     <span className="inline-flex items-center gap-1.5">
                       <Inbox className="h-4 w-4" /> My Requests
                       {reqCount > 0 && (
-                        <span className="rounded-full bg-amber-brand px-1.5 text-[10px] font-bold text-white">
+                        <span className="rounded-full bg-gold px-1.5 text-[10px] font-bold text-navy">
                           {reqCount}
                         </span>
                       )}
@@ -357,7 +357,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                   </MobileLink>
                 </nav>
                 <Button
-                  className="mt-4 w-full bg-amber-brand text-navy hover:brightness-95"
+                  className="mt-4 w-full bg-gold text-navy hover:brightness-95"
                   onClick={() => {
                     setMobileNav(false);
                     openRfq();
@@ -375,7 +375,7 @@ export function Header({ catalog }: { catalog: CatalogData | null }) {
                 >
                   <Bookmark className="mr-2 h-4 w-4" /> My RFQ List
                   {savedCount > 0 && (
-                    <span className="ml-1 rounded-full bg-amber-brand px-1.5 text-[10px] font-bold text-white">
+                    <span className="ml-1 rounded-full bg-gold px-1.5 text-[10px] font-bold text-navy">
                       {savedCount}
                     </span>
                   )}

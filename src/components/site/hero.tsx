@@ -28,7 +28,7 @@ export function Hero({ catalog }: { catalog: CatalogData | null }) {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-deep">
+    <section className="hero-grid relative isolate overflow-hidden bg-navy-deep">
       <Image
         src="/images/uploaded/01_cargo_ship_hero.jpg"
         alt="Large cargo ship at sea at dusk"
@@ -40,20 +40,21 @@ export function Hero({ catalog }: { catalog: CatalogData | null }) {
       {/* navy scrims for legibility */}
       <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/40" />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_90%_0%,rgba(185,154,104,0.14),transparent)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 lg:py-32">
         <div className="max-w-3xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-brand/40 bg-amber-brand/10 px-3 py-1 text-xs font-medium text-amber-brand">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
             <Anchor className="h-3.5 w-3.5" />
             Marine Engine Spare Parts Supplier · Worldwide since 2008
           </div>
 
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.025em] text-white sm:text-5xl lg:text-6xl">
             Marine Spare Parts,
-            <span className="block text-amber-brand">Delivered Worldwide.</span>
+            <span className="block text-gold">Delivered Worldwide.</span>
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
             {catalog?.settings?.tagline ||
               'One partner for genuine, OEM-equivalent and reconditioned marine spare parts. From main engines and pumps to safety equipment and deck hardware — sourced, inspected and shipped to any port.'}
           </p>
@@ -63,19 +64,19 @@ export function Hero({ catalog }: { catalog: CatalogData | null }) {
             className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-mist/70" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search part number, brand or description…"
-                className="h-12 w-full rounded-full border border-white/15 bg-white/10 pl-12 pr-4 text-sm text-white placeholder:text-slate-400 backdrop-blur focus:border-amber-brand focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-amber-brand/40"
+                className="h-12 w-full rounded-full border border-white/15 bg-white/10 pl-12 pr-4 text-sm text-white placeholder:text-mist/80 backdrop-blur focus:border-gold focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-gold/40"
                 aria-label="Search spare parts"
               />
             </div>
             <Button
               type="submit"
               size="lg"
-              className="h-12 rounded-full bg-amber-brand text-navy hover:brightness-95"
+              className="h-12 rounded-full bg-gold text-navy hover:brightness-95"
             >
               Search Parts
             </Button>
@@ -84,7 +85,7 @@ export function Hero({ catalog }: { catalog: CatalogData | null }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button
               onClick={() => go({ name: 'catalog' })}
-              className="rounded-full bg-white text-navy hover:bg-slate-100"
+              className="rounded-full bg-white text-navy hover:bg-mist"
             >
               Browse Catalog <ArrowRight className="ml-1.5 h-4 w-4" />
             </Button>
@@ -98,20 +99,20 @@ export function Hero({ catalog }: { catalog: CatalogData | null }) {
           </div>
 
           {/* trust badges */}
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-8 sm:grid-cols-4">
             {[
               { icon: Globe2, label: 'Worldwide delivery', sub: 'To any port' },
               { icon: ShieldCheck, label: 'Genuine & OEM', sub: 'Quality assured' },
               { icon: Ship, label: '24/7 urgent', sub: 'AOG response' },
               { icon: Truck, label: 'Fast dispatch', sub: 'Bonded warehouse' },
             ].map((b) => (
-              <div key={b.label} className="flex items-center gap-3 text-slate-200">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-brand/15 text-amber-brand">
+              <div key={b.label} className="flex items-center gap-3 text-mist">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
                   <b.icon className="h-4 w-4" />
                 </span>
                 <span className="flex flex-col leading-tight">
                   <span className="text-sm font-semibold">{b.label}</span>
-                  <span className="text-xs text-slate-400">{b.sub}</span>
+                  <span className="text-xs text-mist/70">{b.sub}</span>
                 </span>
               </div>
             ))}
@@ -137,7 +138,7 @@ function Stat({ value, suffix, label }: { value: number; suffix: string; label: 
       <span className="text-3xl font-extrabold text-white">
         <CountUp value={value} suffix={suffix} />
       </span>
-      <span className="text-xs uppercase tracking-wide text-slate-400">{label}</span>
+      <span className="text-xs uppercase tracking-wide text-mist/70">{label}</span>
     </div>
   );
 }

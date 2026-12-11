@@ -13,7 +13,7 @@ export function Categories({ catalog }: { catalog: CatalogData | null }) {
   const cats = (catalog?.categories ?? []).filter((c) => c.featured).slice(0, 8);
 
   return (
-    <section className="bg-slate-50 py-16 md:py-24" id="categories">
+    <section className="bg-sand py-16 md:py-24" id="categories">
       <div className="mx-auto max-w-7xl px-4">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
@@ -23,7 +23,7 @@ export function Categories({ catalog }: { catalog: CatalogData | null }) {
           />
           <button
             onClick={() => go({ name: 'catalog' })}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:border-amber-brand hover:text-amber-brand"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:border-gold hover:text-gold"
           >
             View all categories <ArrowRight className="h-4 w-4" />
           </button>
@@ -36,7 +36,7 @@ export function Categories({ catalog }: { catalog: CatalogData | null }) {
               className="group relative cursor-pointer overflow-hidden p-0 transition-all hover:-translate-y-1 hover:shadow-xl"
               onClick={() => go({ name: 'catalog', category: c.slug })}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-navy to-navy-lighter">
                 {c.image ? (
                   <Image
                     src={c.image}
@@ -52,10 +52,10 @@ export function Categories({ catalog }: { catalog: CatalogData | null }) {
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <h3 className="text-base font-bold text-white">{c.name}</h3>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-slate-300">
+                  <p className="mt-0.5 line-clamp-1 text-xs text-mist/80">
                     {c.description?.slice(0, 60)}
                   </p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-amber-brand">
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gold">
                     Explore <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>

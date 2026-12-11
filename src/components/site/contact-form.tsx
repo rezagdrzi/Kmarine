@@ -80,10 +80,10 @@ export function ContactForm({
 
   if (done) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <h3 className="text-lg font-bold text-emerald-800">Request received</h3>
-        <p className="max-w-sm text-sm text-emerald-700">
+      <div className="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-success/30 bg-success/10 p-8 text-center">
+        <CheckCircle2 className="h-12 w-12 text-success" />
+        <h3 className="text-lg font-bold text-success">Request received</h3>
+        <p className="max-w-sm text-sm text-success/90">
           Thank you. Our procurement team will get back to you within one business hour with
           pricing and availability.
         </p>
@@ -155,7 +155,7 @@ export function ContactForm({
         />
       </div>
       {error && (
-        <p className="text-sm text-rose-600 sm:col-span-2" role="alert">
+        <p className="text-sm text-error sm:col-span-2" role="alert">
           {error}
         </p>
       )}

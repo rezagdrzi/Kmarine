@@ -81,34 +81,34 @@ export function ArticlePage({ slug }: { slug: string }) {
             className="object-cover opacity-25"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-navy-deep/40" />
         <div className="relative mx-auto max-w-3xl px-4 py-14">
-          <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-            <button onClick={() => go({ name: 'home' })} className="hover:text-amber-brand">
+          <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-mist/70">
+            <button onClick={() => go({ name: 'home' })} className="hover:text-gold">
               Home
             </button>
             <ChevronRight className="h-3 w-3" />
-            <button onClick={() => go({ name: 'insights' })} className="hover:text-amber-brand">
+            <button onClick={() => go({ name: 'insights' })} className="hover:text-gold">
               Insights
             </button>
             <ChevronRight className="h-3 w-3" />
-            <span className="truncate text-slate-200">{article.category}</span>
+            <span className="truncate text-mist">{article.category}</span>
           </nav>
-          <Badge className="bg-amber-brand text-white hover:bg-amber-brand">
+          <Badge className="bg-gold text-navy hover:bg-gold">
             {article.category}
           </Badge>
           <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             {article.title}
           </h1>
-          <p className="mt-3 text-base text-slate-300">{article.excerpt}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <p className="mt-3 text-base text-mist/80">{article.excerpt}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-mist/70">
             {article.author && (
               <span className="inline-flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5 text-amber-brand" /> {article.author}
+                <User className="h-3.5 w-3.5 text-gold" /> {article.author}
               </span>
             )}
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-amber-brand" />
+              <Calendar className="h-3.5 w-3.5 text-gold" />
               {published.toLocaleDateString('en-GB', {
                 day: 'numeric',
                 month: 'long',
@@ -116,7 +116,7 @@ export function ArticlePage({ slug }: { slug: string }) {
               })}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-amber-brand" /> {article.readMinutes} min read
+              <Clock className="h-3.5 w-3.5 text-gold" /> {article.readMinutes} min read
             </span>
           </div>
         </div>
@@ -127,7 +127,7 @@ export function ArticlePage({ slug }: { slug: string }) {
         <Button
           variant="ghost"
           size="sm"
-          className="mb-6 -ml-2 text-slate-500"
+          className="mb-6 -ml-2 text-muted-foreground"
           onClick={() => go({ name: 'insights' })}
         >
           <ArrowLeft className="mr-1.5 h-4 w-4" /> All Insights
@@ -140,12 +140,12 @@ export function ArticlePage({ slug }: { slug: string }) {
         {/* tags */}
         {article.tags?.length > 0 && (
           <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-border pt-6">
-            <Tag className="h-4 w-4 text-slate-400" />
+            <Tag className="h-4 w-4 text-muted-foreground" />
             {article.tags.map((t) => (
               <button
                 key={t}
                 onClick={() => go({ name: 'insights' })}
-                className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600 hover:bg-amber-100 hover:text-amber-700 dark:bg-slate-800"
+                className="rounded-full bg-mist px-2.5 py-1 text-xs text-muted-foreground hover:bg-gold/10 hover:text-gold dark:bg-white/10"
               >
                 #{t}
               </button>
@@ -154,19 +154,19 @@ export function ArticlePage({ slug }: { slug: string }) {
         )}
 
         {/* CTA */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-6 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-mist bg-sand p-6 sm:flex-row">
           <div>
             <h3 className="text-base font-bold text-navy">
               Need parts or advice on this topic?
             </h3>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-muted-foreground">
               Our engineers and procurement team are ready to help — typical response under one
               hour.
             </p>
           </div>
           <div className="flex gap-2">
             <Button
-              className="bg-amber-brand text-navy hover:brightness-95"
+              className="bg-gold text-navy hover:brightness-95"
               onClick={() => openRfq()}
             >
               Request a quote
@@ -180,7 +180,7 @@ export function ArticlePage({ slug }: { slug: string }) {
 
       {/* related */}
       {article.related?.length > 0 && (
-        <div className="border-t border-border bg-slate-50 py-12">
+        <div className="border-t border-border bg-sand py-12">
           <div className="mx-auto max-w-5xl px-4">
             <h2 className="mb-6 text-xl font-bold text-navy">Related reading</h2>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -202,7 +202,7 @@ export function ArticlePage({ slug }: { slug: string }) {
                     )}
                   </div>
                   <div className="flex flex-1 flex-col gap-1.5 p-4">
-                    <span className="text-xs font-semibold text-amber-600">{r.category}</span>
+                    <span className="text-xs font-semibold text-navy">{r.category}</span>
                     <h3 className="line-clamp-2 text-sm font-bold leading-snug text-navy">
                       {r.title}
                     </h3>

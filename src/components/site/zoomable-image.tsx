@@ -36,7 +36,7 @@ export function ZoomableImage({
           className="object-cover transition-transform duration-500 group-hover:scale-110"
           priority={priority}
         />
-        <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow backdrop-blur transition group-hover:bg-amber-brand group-hover:text-white dark:bg-navy/80">
+        <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-navy shadow backdrop-blur transition group-hover:bg-gold group-hover:text-navy-deep dark:bg-navy/80">
           <ZoomIn className="h-4 w-4" />
         </span>
       </button>

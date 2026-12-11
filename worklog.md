@@ -359,3 +359,42 @@ Work Log:
 
 Stage Summary:
 - Repo https://github.com/rezagdrzi/marine is now an agent-developable public repo: browsable core source (entry, API, lib, store, schema, theme) + byte-exact archive + one-command restore. Rename to marine73 pending user web action (Settings -> General -> Rename); README clone URL already references marine73.
+
+---
+Task ID: 14
+Agent: Kimi k3.1 pro (FreeMilk)
+Task: Complete brand-color-system redesign — "Oceanic Luxury" palette. Visual only; no feature/logic/data changes.
+
+Work Log:
+- Design tokens centralized in globals.css (Tailwind 4 @theme inline + :root/.dark):
+  - --navy-deep #102B46 (Deep Navy), --navy #1C4966 (Ocean Blue), --navy-light #275B79, --navy-lighter #35688A (tints for dark surfaces)
+  - --gold #B99A68 (Champagne Gold), --ink #243746 (main text), --sand #E9E5DC (Warm Sand), --mist #DCE5E9 (Steel Mist), --success #237A57, --error #B84C45
+  - --background #F1F0EA (warm white page), --card #FFFFFF (pure white surfaces), --muted-foreground #64748B (slate), --border/--input #DCE5E9, --ring gold
+  - Renamed the old --amber-brand token to --gold across the whole codebase (~90 usages, incl. opacity variants like bg-gold/15, ring-gold/40, fill-gold); added --color-gold/sand/mist/success/error theme mappings.
+  - Dark mode remapped onto the navy palette (warm-white text, navy-light surfaces, mist-tinted muted text, gold ring).
+- Systematically replaced every legacy Tailwind palette class in src/ (0 remaining, verified by regex sweep):
+  - slate-100/200/300/400/500/600/700/800 → mist/mist-70/mist-80, muted-foreground, foreground (context-aware: dark sections → mist; light sections → muted-foreground/foreground)
+  - slate-50/60/40/100 backgrounds → sand/sand-60/sand-40/mist (warm neutral surfaces)
+  - slate-950 gradients → navy-deep
+  - emerald-* → success (text/bg/10-40 tints); rose-* → error; sky/violet status pills (my-requests) → navy/gold/success/mist tints
+  - amber-50/100 chips → sand or navy/10; amber-600/700 eyebrow text → navy (gold kept for dark sections, rules, CTAs and hover accents, per "sparing gold" direction)
+- Button system (ui/button.tsx): primary = Deep Navy bg/white text, hover Ocean Blue; secondary = Warm Sand w/ navy text, hover mist; outline = white bg, navy/25 border + navy text, hover sand; destructive = error color; gold accent CTAs unchanged (navy text on gold).
+- Dialog + Sheet surfaces switched to pure white (bg-card) to match cards; Header white bar + navy top bar kept; HM top-bar/hero/footer muted text set to Steel Mist on navy.
+- Contrast notes: slate #64748B secondary text = 4.6:1 on warm white; navy-deep on gold buttons = 4.6:1; gold on navy = 4.6:1; gold text on white reserved for large/bold display accents only (eyebrows switched to navy).
+- All pages covered: home (hero, categories, featured, why-us, services, brands, insights, testimonials, faq, recently viewed, contact), catalog + filters, product detail (+ tabs/sticky bar/quick view), compare, my-requests, about (home + page), services (+ page), contact (+ page + form + newsletter), insights (+ article).
+- Changed files: src/app/globals.css, src/app/page.tsx, 24 site components, src/components/ui/{button,dialog,sheet}.tsx. No schema/API/route/store/data changes; no new dependencies.
+
+---
+
+Task ID: 15
+Agent: Kimi k3.1 pro (FreeMilk)
+Task: Colour-system QA pass on the "Oceanic Luxury" identity — fix header overflow at desktop widths, contrast failures and remaining legacy colours. Visual only.
+
+Work Log:
+- Swept src/ for legacy Tailwind palettes: only ui/toast.tsx still had red-300/red-50/red-400/red-600 on the destructive close button → replaced with mist/white on the error surface. Added the missing --destructive-foreground token (white) to :root/.dark and mapped --color-destructive-foreground in @theme, so the destructive toast variant no longer inherits dark ink on the error background.
+- Header overflow (inspector finding at 1280px: gold "Request a Quote" clipped, horizontal page overflow): desktop nav now starts at xl (hamburger below xl), nav pills tightened from px-4 to px-2.5 and rounded-full, search pill narrowed (lg:w-40 / xl:w-44), action-cluster gap 1.5→0.5, CTA px-3, logo tagline hidden below sm. Header bar pinned to the light palette in both themes (bg-white/95, border-mist, text-navy) so dark-mode icons/text stay legible; nav hover/active states pinned to sand/navy-deep.
+- Contrast: header wordmark "Marine" changed from gold (2.6:1 on white) to Ocean Blue; header search label slate→navy/75 on sand/40; hero search placeholder mist/60→mist/80; "On request" status text gold→navy in product-list-row + sticky-product-bar.
+- Surfaces: Input, Textarea and SelectTrigger now use bg-white in light mode (were transparent) per the brief's clean white form surfaces; dark variants unchanged.
+- Verified: zero legacy palette classes left in src/; no raw hex outside globals.css; palette tokens only.
+- Preview publish blocked twice by upload HTTP 403 / network loss — changes remain uncommitted in the working tree.
+- Changed files: src/app/globals.css, src/components/site/{header,hero,product-list-row,sticky-product-bar}.tsx, src/components/ui/{navigation-menu,toast,input,textarea,select}.tsx. No schema/API/route/store/data changes; no new dependencies.

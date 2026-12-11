@@ -16,7 +16,7 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
   return (
     <div className="bg-white">
       {/* hero */}
-      <section className="relative isolate overflow-hidden bg-navy-deep py-20 text-white">
+      <section className="hero-grid relative isolate overflow-hidden bg-navy-deep py-20 text-white">
         <Image
           src="/images/uploaded/03_engine_room.jpg"
           alt="Marine engine room"
@@ -26,15 +26,15 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
           className="object-cover opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-navy-deep via-navy-deep/80 to-navy-deep" />
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-brand/10 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-gold/10 via-transparent to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-amber-brand">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
             Our capabilities
           </p>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             Marine spare parts supply, done right
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-mist/80">
             We combine deep marine engineering know-how with a global logistics network to keep
             your fleet operating. From a single critical spare to a full long-term supply contract,
             we have the reach and the rigour to deliver.
@@ -49,22 +49,22 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
             {services.map((s, i) => (
               <Card key={s.id} className="flex flex-col gap-4 p-7">
                 <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy/10 text-navy">
                     <Icon name={s.icon} className="h-6 w-6" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-amber-600">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-navy">
                       Service {String(i + 1).padStart(2, '0')}
                     </p>
                     <h3 className="text-lg font-bold text-navy">{s.title}</h3>
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-600">{s.description}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{s.description}</p>
                 {s.features?.length > 0 && (
                   <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {s.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                      <li key={f} className="flex items-start gap-2 text-sm text-foreground">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                         {f}
                       </li>
                     ))}
@@ -84,10 +84,10 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
       </section>
 
       {/* process */}
-      <section className="bg-slate-50 py-16 md:py-24">
+      <section className="bg-sand py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-12 text-center">
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-navy">
               How we work
             </p>
             <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
@@ -102,14 +102,14 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
               { icon: Ship, n: '04', t: 'Express delivery', d: 'Air, sea or bonded warehouse dispatch to any port or vessel — with full export documentation.' },
             ].map((step) => (
               <div key={step.n} className="relative rounded-2xl border border-border bg-white p-6">
-                <span className="absolute right-4 top-4 text-3xl font-extrabold text-slate-100">
+                <span className="absolute right-4 top-4 text-3xl font-extrabold text-mist">
                   {step.n}
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy/10 text-navy">
                   <step.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-4 text-base font-bold text-navy">{step.t}</h3>
-                <p className="mt-1 text-sm text-slate-600">{step.d}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{step.d}</p>
               </div>
             ))}
           </div>
@@ -121,13 +121,13 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-navy">
                 Inventory programs
               </p>
               <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
                 Keep critical spares ready, cut procurement overhead
               </h2>
-              <p className="mt-4 text-base text-slate-600">
+              <p className="mt-4 text-base text-muted-foreground">
                 Our consignment stock and vendor-managed inventory (VMI) programs put critical
                 spares on your doorstep — held in our bonded warehouses, ready for immediate
                 dispatch, billed only when consumed.
@@ -139,8 +139,8 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
                   'Consignment billing — pay only when you draw',
                   'Quarterly demand analytics & right-sizing',
                 ].map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-brand" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                     {f}
                   </li>
                 ))}
@@ -159,12 +159,12 @@ export function ServicesPage({ catalog }: { catalog: CatalogData | null }) {
                 { icon: Settings, t: '60+', l: 'Countries served' },
                 { icon: Ship, t: '48h', l: 'Avg. express dispatch' },
               ].map((m) => (
-                <div key={m.l} className="rounded-2xl border border-border bg-slate-50/60 p-6 text-center">
-                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                <div key={m.l} className="rounded-2xl border border-border bg-sand/60 p-6 text-center">
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-navy/10 text-navy">
                     <m.icon className="h-6 w-6" />
                   </span>
                   <p className="mt-3 text-3xl font-extrabold text-navy">{m.t}</p>
-                  <p className="text-xs uppercase tracking-wide text-slate-500">{m.l}</p>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">{m.l}</p>
                 </div>
               ))}
             </div>

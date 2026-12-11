@@ -26,14 +26,14 @@ export function RfqModal() {
           <DialogTitle className="text-xl font-extrabold">
             Request a quote
           </DialogTitle>
-          <DialogDescription className="text-slate-500">
+          <DialogDescription className="text-muted-foreground">
             {partName
               ? `You are requesting a quote for "${partName}". Add quantity, delivery port and any notes — we respond within one business hour.`
               : 'Tell us what you need — part numbers, engine model or photos. Our procurement team responds within one business hour with pricing and availability.'}
           </DialogDescription>
         </DialogHeader>
         <DialogClose
-          className="absolute right-4 top-4 rounded-full p-1 text-slate-400 transition hover:bg-slate-100"
+          className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground transition hover:bg-mist"
           aria-label="Close"
         >
           <X className="h-4 w-4" />

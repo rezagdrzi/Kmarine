@@ -48,7 +48,7 @@ export function ProductListRow({ product }: { product: Product }) {
           </div>
         )}
         {product.featured && (
-          <Badge className="absolute left-2 top-2 bg-amber-brand text-navy hover:bg-amber-brand">
+          <Badge className="absolute left-2 top-2 bg-gold text-navy hover:bg-gold">
             Featured
           </Badge>
         )}
@@ -72,7 +72,7 @@ export function ProductListRow({ product }: { product: Product }) {
 
         <button
           onClick={() => go({ name: 'product', slug: product.slug })}
-          className="line-clamp-1 text-left text-base font-bold leading-snug text-navy hover:text-amber-brand"
+          className="line-clamp-1 text-left text-base font-bold leading-snug text-navy hover:text-gold"
         >
           {product.name}
         </button>
@@ -89,9 +89,9 @@ export function ProductListRow({ product }: { product: Product }) {
             {product.specs.slice(0, 3).map((s) => (
               <span
                 key={s.key}
-                className="rounded-md border border-border bg-slate-50/60 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-900/40"
+                className="rounded-md border border-border bg-sand/60 px-2 py-0.5 text-[11px] text-muted-foreground dark:bg-white/10"
               >
-                <span className="text-slate-400">{s.key}:</span>{' '}
+                <span className="text-muted-foreground">{s.key}:</span>{' '}
                 <span className="font-medium text-navy">{s.value}</span>
               </span>
             ))}
@@ -101,12 +101,12 @@ export function ProductListRow({ product }: { product: Product }) {
         <div className="mt-auto flex items-center gap-3 pt-2 text-xs">
           <span
             className={`inline-flex items-center gap-1 font-medium ${
-              product.inStock ? 'text-emerald-600' : 'text-amber-brand'
+              product.inStock ? 'text-success' : 'text-navy'
             }`}
           >
             {product.inStock ? (
               <>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-success" />
                 In stock ({product.stockQty})
               </>
             ) : (
@@ -116,7 +116,7 @@ export function ProductListRow({ product }: { product: Product }) {
             )}
           </span>
           <span className="inline-flex items-center gap-1">
-            <Star className="h-3.5 w-3.5 fill-amber-brand text-amber-brand" />
+            <Star className="h-3.5 w-3.5 fill-gold text-gold" />
             <span className="font-medium text-navy">{product.rating.toFixed(1)}</span>
             <span className="text-muted-foreground">({product.reviewCount})</span>
           </span>
@@ -124,7 +124,7 @@ export function ProductListRow({ product }: { product: Product }) {
       </div>
 
       {/* actions */}
-      <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-slate-50/40 p-4 sm:w-52 sm:border-l sm:border-t-0 dark:bg-slate-900/30">
+      <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-sand/40 p-4 sm:w-52 sm:border-l sm:border-t-0 dark:bg-white/5">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">Price</span>
           <span className="text-sm font-bold text-navy">
@@ -133,7 +133,7 @@ export function ProductListRow({ product }: { product: Product }) {
         </div>
         <Button
           size="sm"
-          className="bg-amber-brand text-navy hover:brightness-95"
+          className="bg-gold text-navy hover:brightness-95"
           onClick={() =>
             openRfq({ partName: product.name, partSku: product.sku, productId: product.id })
           }
@@ -156,12 +156,12 @@ export function ProductListRow({ product }: { product: Product }) {
             aria-label={isSaved ? 'Remove from RFQ list' : 'Add to RFQ list'}
             onClick={() => toggleSaved(product)}
           >
-            <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-amber-brand text-amber-brand' : ''}`} />
+            <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-gold text-gold' : ''}`} />
           </Button>
           <Button
             variant="outline"
             size="icon"
-            className={`h-8 w-8 ${isComparing ? 'border-amber-brand text-amber-brand' : ''}`}
+            className={`h-8 w-8 ${isComparing ? 'border-gold text-gold' : ''}`}
             aria-label={isComparing ? 'Remove from compare' : 'Add to compare'}
             onClick={() => toggleCompare(product.slug)}
           >

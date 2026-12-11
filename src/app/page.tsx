@@ -46,7 +46,7 @@ export default function Page() {
         {loading ? (
           <div className="flex h-[60vh] items-center justify-center text-muted-foreground">
             <div className="flex flex-col items-center gap-3">
-              <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-amber-500" />
+              <span className="h-8 w-8 animate-spin rounded-full border-2 border-mist border-t-gold" />
               <span className="text-sm">Loading catalog…</span>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function Page() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg transition hover:scale-110 hover:bg-emerald-600"
+          className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-success text-white shadow-lg transition hover:scale-110 hover:bg-success/90"
         >
           <MessageCircle className="h-6 w-6" />
         </a>

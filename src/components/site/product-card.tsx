@@ -18,10 +18,10 @@ export function ProductCard({ product }: { product: Product }) {
   const isSaved = useSite((s) => s.isSaved(product.id));
 
   return (
-    <Card className="group relative flex flex-col overflow-hidden p-0 transition-all hover:-translate-y-1 hover:shadow-xl">
+    <Card className="group relative flex flex-col overflow-hidden rounded-2xl p-0 transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-xl">
       <button
         onClick={() => go({ name: 'product', slug: product.slug })}
-        className="relative aspect-square w-full overflow-hidden bg-muted/40"
+        className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-white to-mist"
         aria-label={`View ${product.name}`}
       >
         {product.image ? (
@@ -33,20 +33,20 @@ export function ProductCard({ product }: { product: Product }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy/5 to-navy/15 text-navy/60">
             <Package className="h-10 w-10" />
           </div>
         )}
         {product.featured && (
-          <Badge className="absolute left-3 top-3 bg-amber-brand text-white hover:bg-amber-brand">
+          <Badge className="absolute left-3 top-3 bg-gold text-navy hover:bg-gold">
             Featured
           </Badge>
         )}
         <span
           className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
             product.inStock
-              ? 'bg-emerald-500/90 text-white'
-              : 'bg-amber-brand/90 text-navy'
+              ? 'bg-success text-white'
+              : 'bg-gold/90 text-navy'
           }`}
         >
           {product.inStock ? (
@@ -67,7 +67,7 @@ export function ProductCard({ product }: { product: Product }) {
       <button
         onClick={() => setQuickView(product.slug)}
         aria-label="Quick view"
-        className="absolute left-3 top-14 z-10 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border border-border bg-white/90 text-slate-600 opacity-0 backdrop-blur transition-all hover:border-amber-300 hover:text-amber-brand group-hover:translate-y-0 group-hover:opacity-100 dark:bg-navy/90"
+        className="absolute left-3 top-14 z-10 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border border-border bg-white/90 text-muted-foreground opacity-100 backdrop-blur transition-all hover:border-gold/50 hover:text-gold group-hover:translate-y-0 md:opacity-0 md:group-hover:opacity-100 dark:bg-navy/90"
       >
         <Eye className="h-4 w-4" />
       </button>
@@ -78,8 +78,8 @@ export function ProductCard({ product }: { product: Product }) {
         aria-label={isSaved ? 'Remove from RFQ list' : 'Add to RFQ list'}
         className={`absolute right-3 top-14 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur transition ${
           isSaved
-            ? 'border-amber-brand bg-amber-brand text-white'
-            : 'border-border bg-white/90 text-slate-500 hover:border-amber-300 hover:text-amber-brand dark:bg-navy/90'
+            ? 'border-gold bg-gold text-navy'
+            : 'border-border bg-white/90 text-muted-foreground hover:border-gold/50 hover:text-gold dark:bg-navy/90'
         }`}
       >
         <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -91,8 +91,8 @@ export function ProductCard({ product }: { product: Product }) {
         aria-label={isComparing ? 'Remove from compare' : 'Add to compare'}
         className={`absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 translate-y-1 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur transition-all hover:translate-y-0 group-hover:translate-y-0 ${
           isComparing
-            ? 'border-amber-brand bg-amber-brand text-white opacity-100'
-            : 'border-border bg-white/90 text-slate-600 opacity-0 hover:border-amber-300 hover:text-amber-brand group-hover:opacity-100 dark:bg-navy/90'
+            ? 'border-gold bg-gold text-navy opacity-100'
+            : 'border-border bg-white/90 text-muted-foreground opacity-100 hover:border-gold/50 hover:text-gold md:opacity-0 md:group-hover:opacity-100 dark:bg-navy/90'
         }`}
       >
         <GitCompare className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="mt-auto flex items-center justify-between pt-2">
           <div className="flex items-center gap-1 text-xs">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-brand" />
+            <Star className="h-3.5 w-3.5 fill-gold text-gold" />
             <span className="font-medium">{product.rating.toFixed(1)}</span>
             <span className="text-muted-foreground">({product.reviewCount})</span>
           </div>
@@ -141,7 +141,7 @@ export function ProductCard({ product }: { product: Product }) {
           </Button>
           <Button
             size="sm"
-            className="h-8 flex-1 bg-amber-brand text-navy text-xs hover:brightness-95"
+            className="h-8 flex-1 bg-gold text-navy text-xs hover:brightness-95"
             onClick={() =>
               openRfq({ partName: product.name, partSku: product.sku, productId: product.id })
             }
